@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Domain\Entities\EntityContext;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +12,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // One entity-access context per request; populated from the actor's scope.
+        $this->app->scoped(EntityContext::class);
     }
 
     /**
