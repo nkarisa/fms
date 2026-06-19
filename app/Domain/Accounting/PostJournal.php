@@ -9,15 +9,23 @@ use App\Models\Journal;
 use Illuminate\Support\Facades\DB;
 
 /**
- * The ONE path that writes journals + journal_lines (see CLAUDE.md). It
- * validates the entry is balanced and the target period is open, then posts it
- * immutably and records an audit entry — all inside a DB transaction.
+ * The ONE path that writes journals + journal_lines (see CLAUDE.md).
  *
- * Depreciation, payroll and accruals (later phases) all post through here.
+ * - draft(): validate + persist a balanced entry in `draft` (not yet reportable)
+ * - post():  transition an approved draft to `posted` (immutable) + audit
+ * - handle(): draft then post in one step, for system/auto journals that do not
+ *            require approval (e.g. seeded data, internal tooling)
+ *
+ * Approval-gated records call draft() then, on approval, post().
  */
 class PostJournal
 {
     public function handle(PostJournalData $data): Journal
+    {
+        return $this->post($this->draft($data), $data->userId);
+    }
+
+    public function draft(PostJournalData $data): Journal
     {
         $currency = $data->currencyCode
             ?? $data->entity->transacting_currency_code
@@ -36,9 +44,7 @@ class PostJournal
                 'description' => $data->description,
                 'journal_date' => $data->journalDate,
                 'currency_code' => $currency,
-                'status' => Journal::STATUS_POSTED,
-                'posted_at' => now(),
-                'posted_by' => $data->userId,
+                'status' => Journal::STATUS_DRAFT,
                 'created_by' => $data->userId,
             ]);
 
@@ -53,13 +59,35 @@ class PostJournal
                 ]);
             }
 
-            AuditLog::record('journal.posted', $journal, $data->userId, $data->entity->id, [
-                'reference' => $journal->reference,
-                'currency' => $currency,
-                'lines' => count($data->lines),
+            return $journal->load('lines');
+        });
+    }
+
+    public function post(Journal $journal, ?int $userId = null): Journal
+    {
+        if ($journal->status !== Journal::STATUS_DRAFT) {
+            throw new PostingException('Only a draft journal can be posted.');
+        }
+
+        $period = $journal->period;
+        if (! $period || ! $period->isOpen()) {
+            throw new PostingException('The accounting period is closed.');
+        }
+
+        return DB::transaction(function () use ($journal, $userId) {
+            $journal->update([
+                'status' => Journal::STATUS_POSTED,
+                'posted_at' => now(),
+                'posted_by' => $userId,
             ]);
 
-            return $journal->load('lines');
+            AuditLog::record('journal.posted', $journal, $userId, $journal->entity_id, [
+                'reference' => $journal->reference,
+                'currency' => $journal->currency_code,
+                'lines' => $journal->lines()->count(),
+            ]);
+
+            return $journal;
         });
     }
 

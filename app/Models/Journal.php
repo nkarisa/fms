@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Domain\Accounting\PostJournal;
+use App\Domain\Approvals\Approvable;
+use App\Domain\Approvals\HasApprovals;
 use App\Domain\Entities\BelongsToEntity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,11 +13,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use RuntimeException;
 
 /**
- * Double-entry journal. Entity-scoped; immutable once posted (FR-ACC-6).
+ * Double-entry journal. Entity-scoped; gated by approval; immutable once posted
+ * (FR-ACC-6). A draft is submitted for approval and only posts once approved.
  */
-class Journal extends Model
+class Journal extends Model implements Approvable
 {
-    use BelongsToEntity, HasFactory;
+    use BelongsToEntity, HasApprovals, HasFactory;
 
     public const STATUS_DRAFT = 'draft';
 
@@ -70,6 +74,24 @@ class Journal extends Model
     public function isPosted(): bool
     {
         return $this->status === self::STATUS_POSTED;
+    }
+
+    // --- Approvable -------------------------------------------------------
+
+    public function approvalRecordType(): string
+    {
+        return 'journal';
+    }
+
+    public function approvalAmount(): ?string
+    {
+        return $this->totalDebit();
+    }
+
+    /** On full approval, post the draft to the ledger. */
+    public function onApproved(?User $approver): void
+    {
+        app(PostJournal::class)->post($this, $approver?->id);
     }
 
     public function totalDebit(): string
