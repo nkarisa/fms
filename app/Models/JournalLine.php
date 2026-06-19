@@ -11,7 +11,7 @@ class JournalLine extends Model
     use HasFactory;
 
     protected $fillable = [
-        'journal_id', 'account_id', 'fund_id', 'debit', 'credit',
+        'journal_id', 'account_id', 'fund_id', 'cost_center_id', 'debit', 'credit',
         'rate_to_base', 'description',
     ];
 
@@ -37,5 +37,10 @@ class JournalLine extends Model
     public function fund(): BelongsTo
     {
         return $this->belongsTo(Fund::class);
+    }
+
+    public function costCenter(): BelongsTo
+    {
+        return $this->belongsTo(CostCenter::class);
     }
 }

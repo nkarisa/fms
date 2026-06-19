@@ -5,6 +5,7 @@ namespace App\Domain\Accounting;
 use App\Domain\Accounting\Exceptions\PostingException;
 use App\Models\AccountingPeriod;
 use App\Models\AuditLog;
+use App\Models\CostCenter;
 use App\Models\Journal;
 use Illuminate\Support\Facades\DB;
 
@@ -33,6 +34,7 @@ class PostJournal
 
         $this->assertLinesValid($data->lines);
         $this->assertBalanced($data->lines);
+        $this->assertCostCentersBelongToEntity($data);
         $period = $this->resolveOpenPeriod($data->entity->id, $data->journalDate);
 
         return DB::transaction(function () use ($data, $currency, $period) {
@@ -52,6 +54,7 @@ class PostJournal
                 $journal->lines()->create([
                     'account_id' => $line->accountId,
                     'fund_id' => $line->fundId,
+                    'cost_center_id' => $line->costCenterId,
                     'debit' => $line->debit,
                     'credit' => $line->credit,
                     'rate_to_base' => $line->rateToBase,
@@ -113,6 +116,32 @@ class PostJournal
             if (bccomp($line->debit, '0', 2) < 0 || bccomp($line->credit, '0', 2) < 0) {
                 throw new PostingException('Line amounts cannot be negative.');
             }
+        }
+    }
+
+    /**
+     * Any tagged cost center must belong to the journal's own entity (no
+     * cross-entity attribution).
+     */
+    private function assertCostCentersBelongToEntity(PostJournalData $data): void
+    {
+        $ids = array_values(array_filter(array_map(
+            fn (JournalLineInput $l) => $l->costCenterId,
+            $data->lines,
+        )));
+
+        if ($ids === []) {
+            return;
+        }
+
+        $valid = CostCenter::query()
+            ->whereIn('id', $ids)
+            ->where('entity_id', $data->entity->id)
+            ->pluck('id')
+            ->all();
+
+        if (array_diff(array_unique($ids), $valid) !== []) {
+            throw new PostingException('A cost center does not belong to this entity.');
         }
     }
 

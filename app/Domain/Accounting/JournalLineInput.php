@@ -13,6 +13,7 @@ class JournalLineInput
         public string $debit = '0',
         public string $credit = '0',
         public ?int $fundId = null,
+        public ?int $costCenterId = null,
         public string $rateToBase = '1',
         public ?string $description = null,
     ) {}
