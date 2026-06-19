@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Reports;
 
+use App\Domain\Reporting\ConsolidatedStatements;
 use App\Domain\Reporting\ReportPeriod;
 use App\Domain\Reporting\StatementOfFinancialPerformance;
 use App\Domain\Reporting\StatementOfFinancialPosition;
@@ -40,6 +41,27 @@ class ReportController extends Controller
 
         return response()->json([
             'data' => $report->for([$entity->id], $data['as_of']),
+        ]);
+    }
+
+    public function consolidatedPerformance(Request $request, Entity $entity, ConsolidatedStatements $report): JsonResponse
+    {
+        $data = $request->validate([
+            'start' => ['required', 'date'],
+            'end' => ['required', 'date', 'after_or_equal:start'],
+        ]);
+
+        return response()->json([
+            'data' => $report->financialPerformance($entity, $data['start'], $data['end']),
+        ]);
+    }
+
+    public function consolidatedPosition(Request $request, Entity $entity, ConsolidatedStatements $report): JsonResponse
+    {
+        $data = $request->validate(['as_of' => ['required', 'date']]);
+
+        return response()->json([
+            'data' => $report->financialPosition($entity, $data['as_of']),
         ]);
     }
 

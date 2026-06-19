@@ -41,5 +41,9 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::get('/entities/{entity}/reports/trial-balance', [ReportController::class, 'trialBalance'])->name('reports.trial-balance');
         Route::get('/entities/{entity}/reports/financial-performance', [ReportController::class, 'financialPerformance'])->name('reports.financial-performance');
         Route::get('/entities/{entity}/reports/financial-position', [ReportController::class, 'financialPosition'])->name('reports.financial-position');
+
+        // Consolidated statements for an entity sub-tree, translated to USD (IPSAS 4).
+        Route::get('/entities/{entity}/reports/consolidated/financial-performance', [ReportController::class, 'consolidatedPerformance'])->name('reports.consolidated.performance');
+        Route::get('/entities/{entity}/reports/consolidated/financial-position', [ReportController::class, 'consolidatedPosition'])->name('reports.consolidated.position');
     });
 });
