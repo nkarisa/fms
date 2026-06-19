@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Approvals\ApprovalDecisionController;
+use App\Http\Controllers\Api\V1\Approvals\ApprovalInboxController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\JobStatusController;
@@ -26,5 +28,12 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
 
         // Async job status — clients poll this for queued long-running work.
         Route::get('/jobs/{jobStatus}', [JobStatusController::class, 'show'])->name('jobs.show');
+
+        // Approval workflow — the actor's inbox and decisions.
+        Route::get('/approvals/inbox', [ApprovalInboxController::class, 'index'])->name('approvals.inbox');
+        Route::get('/approvals/{approvalRequest}', [ApprovalInboxController::class, 'show'])->name('approvals.show');
+        Route::post('/approvals/{approvalRequest}/approve', [ApprovalDecisionController::class, 'approve'])->name('approvals.approve');
+        Route::post('/approvals/{approvalRequest}/reject', [ApprovalDecisionController::class, 'reject'])->name('approvals.reject');
+        Route::post('/approvals/{approvalRequest}/return', [ApprovalDecisionController::class, 'returnForCorrection'])->name('approvals.return');
     });
 });
