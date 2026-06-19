@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\Approvals\ApprovalInboxController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\JobStatusController;
+use App\Http\Controllers\Api\V1\Reports\ReportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -35,5 +36,10 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::post('/approvals/{approvalRequest}/approve', [ApprovalDecisionController::class, 'approve'])->name('approvals.approve');
         Route::post('/approvals/{approvalRequest}/reject', [ApprovalDecisionController::class, 'reject'])->name('approvals.reject');
         Route::post('/approvals/{approvalRequest}/return', [ApprovalDecisionController::class, 'returnForCorrection'])->name('approvals.return');
+
+        // IPSAS statements for a single entity (per-entity, transacting currency).
+        Route::get('/entities/{entity}/reports/trial-balance', [ReportController::class, 'trialBalance'])->name('reports.trial-balance');
+        Route::get('/entities/{entity}/reports/financial-performance', [ReportController::class, 'financialPerformance'])->name('reports.financial-performance');
+        Route::get('/entities/{entity}/reports/financial-position', [ReportController::class, 'financialPosition'])->name('reports.financial-position');
     });
 });

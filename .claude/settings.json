@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git commit -q -m ' *)"
+      "Bash(git commit -q -m ' *)",
+      "Bash(perl -0pi -e 's/private function post\\\\\\(/private function postEntry\\(/; s/\\\\$this->post\\\\\\(/\\\\$this->postEntry\\(/g' tests/Feature/Domain/ReportingTest.php)"
     ]
   }
 }
