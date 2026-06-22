@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\Api\V1\Reports;
 
 use App\Domain\Assets\FixedAssetMovementSchedule;
+use App\Domain\Async\StartsTrackedJob;
 use App\Domain\Reporting\ConsolidatedStatements;
+use App\Domain\Reporting\Jobs\ExportTrialBalanceJob;
 use App\Domain\Reporting\ReportPeriod;
 use App\Domain\Reporting\StatementOfFinancialPerformance;
 use App\Domain\Reporting\StatementOfFinancialPosition;
 use App\Domain\Reporting\TrialBalance;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\V1\JobStatusResource;
 use App\Models\Entity;
 use App\Models\FiscalYear;
 use Illuminate\Http\JsonResponse;
@@ -76,6 +79,22 @@ class ReportController extends Controller
         return response()->json([
             'data' => $report->for($entity->id, $data['start'], $data['end']),
         ]);
+    }
+
+    /** Queue a trial-balance CSV export to the document backend (NFR-5). */
+    public function exportTrialBalance(Request $request, Entity $entity): JsonResponse
+    {
+        $data = $request->validate(['as_of' => ['nullable', 'date']]);
+        $userId = $request->user()->id;
+
+        $status = StartsTrackedJob::run(
+            type: 'report.export.trial_balance',
+            userId: $userId,
+            payload: ['entity_id' => $entity->id],
+            job: fn (string $id) => new ExportTrialBalanceJob($id, $entity->id, $data['as_of'] ?? null, $userId),
+        );
+
+        return (new JobStatusResource($status))->response()->setStatusCode(202);
     }
 
     private function resolvePeriod(Request $request, Entity $entity): ReportPeriod

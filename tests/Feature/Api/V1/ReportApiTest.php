@@ -5,6 +5,7 @@ namespace Tests\Feature\Api\V1;
 use App\Domain\Accounting\JournalLineInput;
 use App\Domain\Accounting\PostJournal;
 use App\Domain\Accounting\PostJournalData;
+use App\Domain\Reporting\Jobs\ExportTrialBalanceJob;
 use App\Models\Account;
 use App\Models\AccountingPeriod;
 use App\Models\Currency;
@@ -13,6 +14,7 @@ use App\Models\FiscalYear;
 use App\Models\Organisation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -96,5 +98,17 @@ class ReportApiTest extends TestCase
     {
         $this->getJson("/api/v1/entities/{$this->entity->id}/reports/trial-balance")
             ->assertUnauthorized();
+    }
+
+    public function test_trial_balance_export_is_queued(): void
+    {
+        Queue::fake();
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->postJson("/api/v1/entities/{$this->entity->id}/reports/trial-balance/export")
+            ->assertStatus(202)
+            ->assertJsonPath('data.type', 'report.export.trial_balance');
+
+        Queue::assertPushed(ExportTrialBalanceJob::class);
     }
 }

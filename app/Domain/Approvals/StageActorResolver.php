@@ -2,6 +2,7 @@
 
 namespace App\Domain\Approvals;
 
+use App\Models\ApprovalDelegation;
 use App\Models\ApprovalRequest;
 use App\Models\ApprovalStage;
 use App\Models\ApprovalStageActor;
@@ -27,7 +28,28 @@ class StageActorResolver
             $ids = array_merge($ids, $this->idsForActor($actor, $request));
         }
 
+        $ids = array_merge($ids, $this->activeDelegatesOf($ids));
+
         return array_values(array_unique($ids));
+    }
+
+    /**
+     * Delegates currently holding delegated authority from any eligible actor
+     * (FR-APR-9) are eligible too.
+     *
+     * @param  int[]  $delegatorIds
+     * @return int[]
+     */
+    private function activeDelegatesOf(array $delegatorIds): array
+    {
+        if ($delegatorIds === []) {
+            return [];
+        }
+
+        return ApprovalDelegation::active()
+            ->whereIn('delegator_id', $delegatorIds)
+            ->pluck('delegate_id')
+            ->all();
     }
 
     public function canAct(ApprovalStage $stage, ApprovalRequest $request, User $user): bool

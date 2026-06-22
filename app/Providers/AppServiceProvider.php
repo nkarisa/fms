@@ -11,7 +11,10 @@ use App\Models\InterLocationTransfer;
 use App\Models\Journal;
 use App\Models\Payslip;
 use App\Models\User;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -42,6 +45,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // API rate limiting (NFR-API): per-user when authenticated, else per-IP.
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(120)
+            ->by($request->user()?->id ?: $request->ip()));
+
         // Stable polymorphic type keys in the API and DB (not FQCNs). Non-strict
         // so third-party morphs (e.g. spatie's model_has_roles) keep working.
         Relation::morphMap([

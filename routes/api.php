@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Route;
 | controllers thin: Form Request -> Action -> API Resource.
 */
 
-Route::prefix('v1')->name('api.v1.')->group(function () {
+Route::prefix('v1')->middleware('throttle:api')->name('api.v1.')->group(function () {
     // --- Public ---
     Route::get('/health', [HealthController::class, 'show'])->name('health');
     Route::post('/auth/login', [AuthController::class, 'login'])->name('auth.login');
@@ -49,6 +49,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::get('/entities/{entity}/reports/trial-balance', [ReportController::class, 'trialBalance'])->name('reports.trial-balance');
         Route::get('/entities/{entity}/reports/financial-performance', [ReportController::class, 'financialPerformance'])->name('reports.financial-performance');
         Route::get('/entities/{entity}/reports/financial-position', [ReportController::class, 'financialPosition'])->name('reports.financial-position');
+        Route::post('/entities/{entity}/reports/trial-balance/export', [ReportController::class, 'exportTrialBalance'])->name('reports.trial-balance.export');
 
         // Consolidated statements for an entity sub-tree, translated to USD (IPSAS 4).
         Route::get('/entities/{entity}/reports/consolidated/financial-performance', [ReportController::class, 'consolidatedPerformance'])->name('reports.consolidated.performance');
