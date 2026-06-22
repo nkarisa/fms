@@ -33,7 +33,9 @@ class LedgerBalances
             ->join('journals', 'journals.id', '=', 'journal_lines.journal_id')
             ->join('accounts', 'accounts.id', '=', 'journal_lines.account_id')
             ->whereIn('journals.entity_id', $entityIds)
-            ->where('journals.status', Journal::STATUS_POSTED);
+            // A reversed journal still hit the ledger; its reversal (also posted)
+            // offsets it, so both are included and net to zero.
+            ->whereIn('journals.status', [Journal::STATUS_POSTED, Journal::STATUS_REVERSED]);
 
         // Intra-group elimination: drop inter-company lines whose counterparty is
         // inside the consolidation scope (their reciprocal cancels).

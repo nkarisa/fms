@@ -64,7 +64,7 @@ class CostCenterFinancials
             ->join('journals', 'journals.id', '=', 'journal_lines.journal_id')
             ->join('accounts', 'accounts.id', '=', 'journal_lines.account_id')
             ->where('journal_lines.cost_center_id', $costCenter->id)
-            ->where('journals.status', Journal::STATUS_POSTED);
+            ->whereIn('journals.status', [Journal::STATUS_POSTED, Journal::STATUS_REVERSED]);
 
         if ($fiscalYear) {
             $query->whereIn('journals.accounting_period_id', function ($q) use ($fiscalYear) {

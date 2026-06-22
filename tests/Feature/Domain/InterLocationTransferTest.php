@@ -7,6 +7,7 @@ use App\Domain\Reporting\TrialBalance;
 use App\Domain\Transfers\AcceptInterLocationTransfer;
 use App\Domain\Transfers\InitiateInterLocationTransfer;
 use App\Domain\Transfers\InterLocationTransferData;
+use App\Domain\Transfers\RejectInterLocationTransfer;
 use App\Domain\Transfers\TransferException;
 use App\Models\Account;
 use App\Models\AccountingPeriod;
@@ -116,6 +117,27 @@ class InterLocationTransferTest extends TestCase
             'is_intercompany' => true,
             'counterparty_entity_id' => $this->a->id,
         ]);
+    }
+
+    public function test_rejection_reverses_the_source_leg(): void
+    {
+        $transfer = $this->initiate();
+        $sourceJournalId = $transfer->source_journal_id;
+
+        app(RejectInterLocationTransfer::class)->handle(
+            $transfer, User::factory()->create(), 'Not expected'
+        );
+
+        $transfer->refresh();
+        $this->assertSame(InterLocationTransfer::STATUS_REJECTED, $transfer->status);
+        $this->assertSame(Journal::STATUS_REVERSED, Journal::find($sourceJournalId)->status);
+
+        // Source entity nets to zero after reversal (Due-from cancelled).
+        $tbA = app(TrialBalance::class)->for([$this->a->id]);
+        $this->assertSame($tbA['total_debit'], $tbA['total_credit']);
+        $dueFromRow = collect($tbA['rows'])->firstWhere('code', '1100');
+        $this->assertSame('100000.00', $dueFromRow['debit']);   // original
+        $this->assertSame('100000.00', $dueFromRow['credit']);  // reversal cancels it
     }
 
     public function test_cannot_accept_twice(): void

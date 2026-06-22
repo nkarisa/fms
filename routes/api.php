@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\JobStatusController;
 use App\Http\Controllers\Api\V1\Reports\ReportController;
+use App\Http\Controllers\Api\V1\Transfers\InterLocationTransferController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -45,5 +46,12 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         // Consolidated statements for an entity sub-tree, translated to USD (IPSAS 4).
         Route::get('/entities/{entity}/reports/consolidated/financial-performance', [ReportController::class, 'consolidatedPerformance'])->name('reports.consolidated.performance');
         Route::get('/entities/{entity}/reports/consolidated/financial-position', [ReportController::class, 'consolidatedPosition'])->name('reports.consolidated.position');
+
+        // Inter-location transfers — source initiates, destination accepts/rejects.
+        Route::get('/transfers', [InterLocationTransferController::class, 'index'])->name('transfers.index');
+        Route::post('/transfers', [InterLocationTransferController::class, 'store'])->name('transfers.store');
+        Route::get('/transfers/{interLocationTransfer}', [InterLocationTransferController::class, 'show'])->name('transfers.show');
+        Route::post('/transfers/{interLocationTransfer}/accept', [InterLocationTransferController::class, 'accept'])->name('transfers.accept');
+        Route::post('/transfers/{interLocationTransfer}/reject', [InterLocationTransferController::class, 'reject'])->name('transfers.reject');
     });
 });
