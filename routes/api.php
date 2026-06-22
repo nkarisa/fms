@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\Approvals\ApprovalDecisionController;
 use App\Http\Controllers\Api\V1\Approvals\ApprovalInboxController;
+use App\Http\Controllers\Api\V1\Assets\AssetController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\JobStatusController;
@@ -46,6 +47,14 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         // Consolidated statements for an entity sub-tree, translated to USD (IPSAS 4).
         Route::get('/entities/{entity}/reports/consolidated/financial-performance', [ReportController::class, 'consolidatedPerformance'])->name('reports.consolidated.performance');
         Route::get('/entities/{entity}/reports/consolidated/financial-position', [ReportController::class, 'consolidatedPosition'])->name('reports.consolidated.position');
+
+        // Fixed assets — register, queued depreciation runs, disposals, movement note.
+        Route::get('/assets', [AssetController::class, 'index'])->name('assets.index');
+        Route::post('/assets', [AssetController::class, 'store'])->name('assets.store');
+        Route::get('/assets/{asset}', [AssetController::class, 'show'])->name('assets.show');
+        Route::post('/assets/{asset}/dispose', [AssetController::class, 'dispose'])->name('assets.dispose');
+        Route::post('/entities/{entity}/assets/depreciation-run', [AssetController::class, 'depreciationRun'])->name('assets.depreciation-run');
+        Route::get('/entities/{entity}/reports/fixed-asset-movement', [ReportController::class, 'fixedAssetMovement'])->name('reports.fixed-asset-movement');
 
         // Inter-location transfers — source initiates, destination accepts/rejects.
         Route::get('/transfers', [InterLocationTransferController::class, 'index'])->name('transfers.index');

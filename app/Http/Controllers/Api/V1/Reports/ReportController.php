@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Reports;
 
+use App\Domain\Assets\FixedAssetMovementSchedule;
 use App\Domain\Reporting\ConsolidatedStatements;
 use App\Domain\Reporting\ReportPeriod;
 use App\Domain\Reporting\StatementOfFinancialPerformance;
@@ -62,6 +63,18 @@ class ReportController extends Controller
 
         return response()->json([
             'data' => $report->financialPosition($entity, $data['as_of']),
+        ]);
+    }
+
+    public function fixedAssetMovement(Request $request, Entity $entity, FixedAssetMovementSchedule $report): JsonResponse
+    {
+        $data = $request->validate([
+            'start' => ['required', 'date'],
+            'end' => ['required', 'date', 'after_or_equal:start'],
+        ]);
+
+        return response()->json([
+            'data' => $report->for($entity->id, $data['start'], $data['end']),
         ]);
     }
 

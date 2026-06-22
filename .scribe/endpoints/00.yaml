@@ -30,7 +30,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"status":"ok","app":"Laravel","api_version":"v1","time":"2026-06-22T11:22:58+00:00"}}'
+        content: '{"data":{"status":"ok","app":"Laravel","api_version":"v1","time":"2026-06-22T14:14:30+00:00"}}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -596,14 +596,14 @@ endpoints:
         name: as_of
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T11:22:58'
+        example: '2026-06-22T14:14:30'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      as_of: '2026-06-22T11:22:58'
+      as_of: '2026-06-22T14:14:30'
     fileParameters: []
     responses:
       -
@@ -660,7 +660,7 @@ endpoints:
         name: start
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T11:22:58'
+        example: '2026-06-22T14:14:30'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -678,7 +678,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      start: '2026-06-22T11:22:58'
+      start: '2026-06-22T14:14:30'
       end: '2052-07-15'
     fileParameters: []
     responses:
@@ -736,14 +736,543 @@ endpoints:
         name: as_of
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T11:22:58'
+        example: '2026-06-22T14:14:30'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      as_of: '2026-06-22T11:22:58'
+      as_of: '2026-06-22T14:14:30'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/assets
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/assets
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      entity_id:
+        custom: []
+        name: entity_id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      code:
+        custom: []
+        name: code
+        description: 'Must not be greater than 50 characters.'
+        required: true
+        example: 'n'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: g
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      category:
+        custom: []
+        name: category
+        description: 'Must not be greater than 100 characters.'
+        required: false
+        example: z
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      asset_account_id:
+        custom: []
+        name: asset_account_id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      depreciation_expense_account_id:
+        custom: []
+        name: depreciation_expense_account_id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      accumulated_depreciation_account_id:
+        custom: []
+        name: accumulated_depreciation_account_id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      cost_center_id:
+        custom: []
+        name: cost_center_id
+        description: 'Must match an existing stored value.'
+        required: false
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      fund_id:
+        custom: []
+        name: fund_id
+        description: 'Must match an existing stored value.'
+        required: false
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      acquisition_date:
+        custom: []
+        name: acquisition_date
+        description: 'Must be a valid date.'
+        required: true
+        example: '2026-06-22T14:14:30'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      cost:
+        custom: []
+        name: cost
+        description: ''
+        required: true
+        example: 4326.41688
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      residual_value:
+        custom: []
+        name: residual_value
+        description: ''
+        required: false
+        example: 4326.41688
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      depreciation_method:
+        custom: []
+        name: depreciation_method
+        description: ''
+        required: true
+        example: straight_line
+        type: string
+        enumValues:
+          - straight_line
+          - reducing_balance
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      useful_life_months:
+        custom: []
+        name: useful_life_months
+        description: 'This field is required when <code>depreciation_method</code> is <code>straight_line</code>. Must be at least 1.'
+        required: false
+        example: 27
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      reducing_balance_rate:
+        custom: []
+        name: reducing_balance_rate
+        description: 'This field is required when <code>depreciation_method</code> is <code>reducing_balance</code>.'
+        required: false
+        example: 4326.41688
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      entity_id: 16
+      code: 'n'
+      name: g
+      category: z
+      asset_account_id: 16
+      depreciation_expense_account_id: 16
+      accumulated_depreciation_account_id: 16
+      cost_center_id: 16
+      fund_id: 16
+      acquisition_date: '2026-06-22T14:14:30'
+      cost: 4326.41688
+      residual_value: 4326.41688
+      depreciation_method: straight_line
+      useful_life_months: 27
+      reducing_balance_rate: 4326.41688
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/assets/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the asset.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/assets/{asset_id}/dispose'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      asset_id:
+        custom: []
+        name: asset_id
+        description: 'The ID of the asset.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      asset_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      disposal_date:
+        custom: []
+        name: disposal_date
+        description: 'Must be a valid date.'
+        required: true
+        example: '2026-06-22T14:14:30'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      proceeds:
+        custom: []
+        name: proceeds
+        description: ''
+        required: true
+        example: 4326.41688
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      proceeds_account_id:
+        custom: []
+        name: proceeds_account_id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      gain_loss_account_id:
+        custom: []
+        name: gain_loss_account_id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      disposal_date: '2026-06-22T14:14:30'
+      proceeds: 4326.41688
+      proceeds_account_id: 16
+      gain_loss_account_id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/entities/{entity_id}/assets/depreciation-run'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        Queue a depreciation run for every active asset in the entity, returning a
+        job handle the client polls (long-running work — NFR-5).
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      entity_id:
+        custom: []
+        name: entity_id
+        description: 'The ID of the entity.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      entity_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      period_date:
+        custom: []
+        name: period_date
+        description: 'Must be a valid date.'
+        required: true
+        example: '2026-06-22T14:14:30'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      period_date: '2026-06-22T14:14:30'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/entities/{entity_id}/reports/fixed-asset-movement'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      entity_id:
+        custom: []
+        name: entity_id
+        description: 'The ID of the entity.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      entity_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      start:
+        custom: []
+        name: start
+        description: 'Must be a valid date.'
+        required: true
+        example: '2026-06-22T14:14:30'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      end:
+        custom: []
+        name: end
+        description: 'Must be a valid date. Must be a date after or equal to <code>start</code>.'
+        required: true
+        example: '2052-07-15'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      start: '2026-06-22T14:14:30'
+      end: '2052-07-15'
     fileParameters: []
     responses:
       -
@@ -861,7 +1390,7 @@ endpoints:
         name: date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T11:22:58'
+        example: '2026-06-22T14:14:30'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -904,7 +1433,7 @@ endpoints:
       source_entity_id: 16
       destination_entity_id: 16
       amount: 4326.41688
-      date: '2026-06-22T11:22:58'
+      date: '2026-06-22T14:14:30'
       source_cash_account_id: 16
       source_due_from_account_id: 16
       description: 'Et animi quos velit et fugiat.'
