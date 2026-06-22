@@ -8,6 +8,7 @@ use App\Models\Jurisdiction;
 use App\Models\Organisation;
 use App\Models\StatutoryComponent;
 use App\Models\StatutoryProfile;
+use App\Models\StatutoryReturnDefinition;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -74,6 +75,30 @@ class BuildStatutoryRegime
 
             return $profile->load('components.brackets');
         });
+    }
+
+    /**
+     * Seed the reference Uganda PAYE return definition (FR-PAY-8). Other formats
+     * and countries are added as data via the same shape.
+     */
+    public function ugandaReturn(string $effectiveDate = '2026-01-01'): StatutoryReturnDefinition
+    {
+        $jurisdiction = Jurisdiction::whereHas('country', fn ($q) => $q->where('iso2', 'UG'))->firstOrFail();
+
+        return $jurisdiction->statutoryReturnDefinitions()->firstOrCreate(
+            ['code' => 'UG-PAYE', 'effective_date' => $effectiveDate],
+            [
+                'name' => 'Uganda PAYE Return',
+                'output_format' => 'csv',
+                'columns' => [
+                    ['key' => 'employee', 'label' => 'Employee', 'source' => 'employee.code'],
+                    ['key' => 'name', 'label' => 'Name', 'source' => 'employee.name'],
+                    ['key' => 'gross', 'label' => 'Gross Pay', 'source' => 'payslip.gross'],
+                    ['key' => 'paye', 'label' => 'PAYE', 'source' => 'component:paye'],
+                    ['key' => 'nssf', 'label' => 'NSSF (Employee)', 'source' => 'component:nssf_ee'],
+                ],
+            ],
+        );
     }
 
     private function profile(Organisation $org, string $iso2, string $countryName, string $name, string $effectiveDate): StatutoryProfile

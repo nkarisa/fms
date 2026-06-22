@@ -6,6 +6,8 @@ use App\Http\Controllers\Api\V1\Assets\AssetController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\JobStatusController;
+use App\Http\Controllers\Api\V1\Payroll\PayrollRunController;
+use App\Http\Controllers\Api\V1\Payroll\StatutoryReturnController;
 use App\Http\Controllers\Api\V1\Reports\ReportController;
 use App\Http\Controllers\Api\V1\Transfers\InterLocationTransferController;
 use Illuminate\Support\Facades\Route;
@@ -55,6 +57,12 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::post('/assets/{asset}/dispose', [AssetController::class, 'dispose'])->name('assets.dispose');
         Route::post('/entities/{entity}/assets/depreciation-run', [AssetController::class, 'depreciationRun'])->name('assets.depreciation-run');
         Route::get('/entities/{entity}/reports/fixed-asset-movement', [ReportController::class, 'fixedAssetMovement'])->name('reports.fixed-asset-movement');
+
+        // Payroll — queued runs, payslips, country-configurable statutory returns.
+        Route::post('/entities/{entity}/payroll-runs', [PayrollRunController::class, 'store'])->name('payroll.run');
+        Route::get('/payroll-runs/{payrollRun}', [PayrollRunController::class, 'show'])->name('payroll.show');
+        Route::get('/payroll-runs/{payrollRun}/payslips', [PayrollRunController::class, 'payslips'])->name('payroll.payslips');
+        Route::get('/payroll-runs/{payrollRun}/statutory-returns/{statutoryReturnDefinition}', [StatutoryReturnController::class, 'generate'])->name('payroll.statutory-return');
 
         // Inter-location transfers — source initiates, destination accepts/rejects.
         Route::get('/transfers', [InterLocationTransferController::class, 'index'])->name('transfers.index');

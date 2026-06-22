@@ -30,7 +30,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"status":"ok","app":"Laravel","api_version":"v1","time":"2026-06-22T14:14:30+00:00"}}'
+        content: '{"data":{"status":"ok","app":"Laravel","api_version":"v1","time":"2026-06-22T15:33:20+00:00"}}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -596,14 +596,14 @@ endpoints:
         name: as_of
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T14:14:30'
+        example: '2026-06-22T15:33:20'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      as_of: '2026-06-22T14:14:30'
+      as_of: '2026-06-22T15:33:20'
     fileParameters: []
     responses:
       -
@@ -660,7 +660,7 @@ endpoints:
         name: start
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T14:14:30'
+        example: '2026-06-22T15:33:20'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -678,7 +678,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      start: '2026-06-22T14:14:30'
+      start: '2026-06-22T15:33:20'
       end: '2052-07-15'
     fileParameters: []
     responses:
@@ -736,14 +736,14 @@ endpoints:
         name: as_of
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T14:14:30'
+        example: '2026-06-22T15:33:20'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      as_of: '2026-06-22T14:14:30'
+      as_of: '2026-06-22T15:33:20'
     fileParameters: []
     responses:
       -
@@ -927,7 +927,7 @@ endpoints:
         name: acquisition_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T14:14:30'
+        example: '2026-06-22T15:33:20'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1000,7 +1000,7 @@ endpoints:
       accumulated_depreciation_account_id: 16
       cost_center_id: 16
       fund_id: 16
-      acquisition_date: '2026-06-22T14:14:30'
+      acquisition_date: '2026-06-22T15:33:20'
       cost: 4326.41688
       residual_value: 4326.41688
       depreciation_method: straight_line
@@ -1105,7 +1105,7 @@ endpoints:
         name: disposal_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T14:14:30'
+        example: '2026-06-22T15:33:20'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1145,7 +1145,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      disposal_date: '2026-06-22T14:14:30'
+      disposal_date: '2026-06-22T15:33:20'
       proceeds: 4326.41688
       proceeds_account_id: 16
       gain_loss_account_id: 16
@@ -1198,14 +1198,14 @@ endpoints:
         name: period_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T14:14:30'
+        example: '2026-06-22T15:33:20'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      period_date: '2026-06-22T14:14:30'
+      period_date: '2026-06-22T15:33:20'
     fileParameters: []
     responses: []
     responseFields: []
@@ -1253,7 +1253,7 @@ endpoints:
         name: start
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T14:14:30'
+        example: '2026-06-22T15:33:20'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1271,8 +1271,257 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      start: '2026-06-22T14:14:30'
+      start: '2026-06-22T15:33:20'
       end: '2052-07-15'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/entities/{entity_id}/payroll-runs'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        Queue a payroll run for the entity/period (long-running — NFR-5),
+        returning a job handle to poll.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      entity_id:
+        custom: []
+        name: entity_id
+        description: 'The ID of the entity.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      entity_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      period_date:
+        custom: []
+        name: period_date
+        description: 'Must be a valid date.'
+        required: true
+        example: '2026-06-22T15:33:20'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      salaries_expense_account_id:
+        custom: []
+        name: salaries_expense_account_id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      net_pay_payable_account_id:
+        custom: []
+        name: net_pay_payable_account_id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      period_date: '2026-06-22T15:33:20'
+      salaries_expense_account_id: 16
+      net_pay_payable_account_id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/payroll-runs/{payrollRun_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      payrollRun_id:
+        custom: []
+        name: payrollRun_id
+        description: 'The ID of the payrollRun.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      payrollRun_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/payroll-runs/{payrollRun_id}/payslips'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      payrollRun_id:
+        custom: []
+        name: payrollRun_id
+        description: 'The ID of the payrollRun.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      payrollRun_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/payroll-runs/{payrollRun_id}/statutory-returns/{statutoryReturnDefinition_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Generate a configured statutory return from a payroll run's data (FR-PAY-8)."
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      payrollRun_id:
+        custom: []
+        name: payrollRun_id
+        description: 'The ID of the payrollRun.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      statutoryReturnDefinition_id:
+        custom: []
+        name: statutoryReturnDefinition_id
+        description: 'The ID of the statutoryReturnDefinition.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      payrollRun_id: 16
+      statutoryReturnDefinition_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
     fileParameters: []
     responses:
       -
@@ -1390,7 +1639,7 @@ endpoints:
         name: date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T14:14:30'
+        example: '2026-06-22T15:33:20'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1433,7 +1682,7 @@ endpoints:
       source_entity_id: 16
       destination_entity_id: 16
       amount: 4326.41688
-      date: '2026-06-22T14:14:30'
+      date: '2026-06-22T15:33:20'
       source_cash_account_id: 16
       source_due_from_account_id: 16
       description: 'Et animi quos velit et fugiat.'

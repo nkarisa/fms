@@ -23,6 +23,11 @@ class Jurisdiction extends Model
         return $this->hasMany(StatutoryProfile::class);
     }
 
+    public function statutoryReturnDefinitions(): HasMany
+    {
+        return $this->hasMany(StatutoryReturnDefinition::class);
+    }
+
     /** The profile version effective on the given date. */
     public function profileEffectiveOn(string $date): ?StatutoryProfile
     {
