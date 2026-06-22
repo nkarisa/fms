@@ -30,7 +30,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"status":"ok","app":"Laravel","api_version":"v1","time":"2026-06-22T15:33:20+00:00"}}'
+        content: '{"data":{"status":"ok","app":"Laravel","api_version":"v1","time":"2026-06-22T17:55:53+00:00"}}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -596,14 +596,14 @@ endpoints:
         name: as_of
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T15:33:20'
+        example: '2026-06-22T17:55:53'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      as_of: '2026-06-22T15:33:20'
+      as_of: '2026-06-22T17:55:53'
     fileParameters: []
     responses:
       -
@@ -660,7 +660,7 @@ endpoints:
         name: start
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T15:33:20'
+        example: '2026-06-22T17:55:53'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -678,7 +678,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      start: '2026-06-22T15:33:20'
+      start: '2026-06-22T17:55:53'
       end: '2052-07-15'
     fileParameters: []
     responses:
@@ -736,14 +736,14 @@ endpoints:
         name: as_of
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T15:33:20'
+        example: '2026-06-22T17:55:53'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      as_of: '2026-06-22T15:33:20'
+      as_of: '2026-06-22T17:55:53'
     fileParameters: []
     responses:
       -
@@ -927,7 +927,7 @@ endpoints:
         name: acquisition_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T15:33:20'
+        example: '2026-06-22T17:55:53'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -960,7 +960,7 @@ endpoints:
         name: depreciation_method
         description: ''
         required: true
-        example: straight_line
+        example: reducing_balance
         type: string
         enumValues:
           - straight_line
@@ -1000,10 +1000,10 @@ endpoints:
       accumulated_depreciation_account_id: 16
       cost_center_id: 16
       fund_id: 16
-      acquisition_date: '2026-06-22T15:33:20'
+      acquisition_date: '2026-06-22T17:55:53'
       cost: 4326.41688
       residual_value: 4326.41688
-      depreciation_method: straight_line
+      depreciation_method: reducing_balance
       useful_life_months: 27
       reducing_balance_rate: 4326.41688
     fileParameters: []
@@ -1105,7 +1105,7 @@ endpoints:
         name: disposal_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T15:33:20'
+        example: '2026-06-22T17:55:53'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1145,7 +1145,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      disposal_date: '2026-06-22T15:33:20'
+      disposal_date: '2026-06-22T17:55:53'
       proceeds: 4326.41688
       proceeds_account_id: 16
       gain_loss_account_id: 16
@@ -1198,14 +1198,14 @@ endpoints:
         name: period_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T15:33:20'
+        example: '2026-06-22T17:55:53'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      period_date: '2026-06-22T15:33:20'
+      period_date: '2026-06-22T17:55:53'
     fileParameters: []
     responses: []
     responseFields: []
@@ -1253,7 +1253,7 @@ endpoints:
         name: start
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T15:33:20'
+        example: '2026-06-22T17:55:53'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1271,7 +1271,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      start: '2026-06-22T15:33:20'
+      start: '2026-06-22T17:55:53'
       end: '2052-07-15'
     fileParameters: []
     responses:
@@ -1284,6 +1284,319 @@ endpoints:
           content-type: application/json
           access-control-allow-origin: '*'
         description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/documents
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Attach an uploaded file to any record (polymorphic, via morph key).'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: multipart/form-data
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      documentable_type:
+        custom: []
+        name: documentable_type
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      documentable_id:
+        custom: []
+        name: documentable_id
+        description: ''
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      file:
+        custom: []
+        name: file
+        description: 'Must be a file. Must not be greater than 20480 kilobytes.'
+        required: true
+        example: null
+        type: file
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      documentable_type: architecto
+      documentable_id: 16
+    fileParameters:
+      file: null
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/documents/{document_id}/download'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      document_id:
+        custom: []
+        name: document_id
+        description: 'The ID of the document.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      document_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/storage/backends
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/storage/backends
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 100 characters.'
+        required: true
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      driver:
+        custom: []
+        name: driver
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      settings:
+        custom: []
+        name: settings
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      name: b
+      driver: architecto
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/storage/backends/{storageBackendConfig_id}/activate'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        Switch the active backend, queuing the (resumable) file migration. Returns
+        a job handle to poll (NFR-5 / FR-DOC-2a).
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      storageBackendConfig_id:
+        custom: []
+        name: storageBackendConfig_id
+        description: 'The ID of the storageBackendConfig.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      storageBackendConfig_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/payslips/{payslip_id}/document'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Generate and store the payslip document on the configured backend.'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      payslip_id:
+        custom: []
+        name: payslip_id
+        description: 'The ID of the payslip.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      payslip_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
     responseFields: []
     auth: []
     controller: null
@@ -1331,7 +1644,7 @@ endpoints:
         name: period_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T15:33:20'
+        example: '2026-06-22T17:55:53'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1360,7 +1673,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      period_date: '2026-06-22T15:33:20'
+      period_date: '2026-06-22T17:55:53'
       salaries_expense_account_id: 16
       net_pay_payable_account_id: 16
     fileParameters: []
@@ -1639,7 +1952,7 @@ endpoints:
         name: date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T15:33:20'
+        example: '2026-06-22T17:55:53'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1682,7 +1995,7 @@ endpoints:
       source_entity_id: 16
       destination_entity_id: 16
       amount: 4326.41688
-      date: '2026-06-22T15:33:20'
+      date: '2026-06-22T17:55:53'
       source_cash_account_id: 16
       source_due_from_account_id: 16
       description: 'Et animi quos velit et fugiat.'

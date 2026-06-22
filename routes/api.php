@@ -4,6 +4,9 @@ use App\Http\Controllers\Api\V1\Approvals\ApprovalDecisionController;
 use App\Http\Controllers\Api\V1\Approvals\ApprovalInboxController;
 use App\Http\Controllers\Api\V1\Assets\AssetController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Documents\DocumentController;
+use App\Http\Controllers\Api\V1\Documents\StorageBackendController;
+use App\Http\Controllers\Api\V1\Payroll\PayslipDocumentController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\JobStatusController;
 use App\Http\Controllers\Api\V1\Payroll\PayrollRunController;
@@ -58,7 +61,15 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::post('/entities/{entity}/assets/depreciation-run', [AssetController::class, 'depreciationRun'])->name('assets.depreciation-run');
         Route::get('/entities/{entity}/reports/fixed-asset-movement', [ReportController::class, 'fixedAssetMovement'])->name('reports.fixed-asset-movement');
 
+        // Documents & pluggable storage backends.
+        Route::post('/documents', [DocumentController::class, 'store'])->name('documents.store');
+        Route::get('/documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
+        Route::get('/storage/backends', [StorageBackendController::class, 'index'])->name('storage.index');
+        Route::post('/storage/backends', [StorageBackendController::class, 'store'])->name('storage.store');
+        Route::post('/storage/backends/{storageBackendConfig}/activate', [StorageBackendController::class, 'activate'])->name('storage.activate');
+
         // Payroll — queued runs, payslips, country-configurable statutory returns.
+        Route::post('/payslips/{payslip}/document', [PayslipDocumentController::class, 'store'])->name('payslips.document');
         Route::post('/entities/{entity}/payroll-runs', [PayrollRunController::class, 'store'])->name('payroll.run');
         Route::get('/payroll-runs/{payrollRun}', [PayrollRunController::class, 'show'])->name('payroll.show');
         Route::get('/payroll-runs/{payrollRun}/payslips', [PayrollRunController::class, 'payslips'])->name('payroll.payslips');

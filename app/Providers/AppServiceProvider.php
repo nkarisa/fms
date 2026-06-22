@@ -5,7 +5,11 @@ namespace App\Providers;
 use App\Domain\Approvals\ScopeResolverRegistry;
 use App\Domain\Entities\EntityContext;
 use App\Models\ApprovalRequest;
+use App\Models\Asset;
+use App\Models\Employee;
+use App\Models\InterLocationTransfer;
 use App\Models\Journal;
+use App\Models\Payslip;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
@@ -42,6 +46,10 @@ class AppServiceProvider extends ServiceProvider
         // so third-party morphs (e.g. spatie's model_has_roles) keep working.
         Relation::morphMap([
             'journal' => Journal::class,
+            'asset' => Asset::class,
+            'employee' => Employee::class,
+            'payslip' => Payslip::class,
+            'inter_location_transfer' => InterLocationTransfer::class,
         ]);
     }
 }
