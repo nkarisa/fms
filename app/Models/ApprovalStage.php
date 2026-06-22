@@ -19,6 +19,7 @@ class ApprovalStage extends Model
 
     protected $fillable = [
         'approval_workflow_id', 'position', 'name', 'rule', 'quorum', 'allow_self_approval',
+        'escalation_hours', 'escalate_to_role',
     ];
 
     protected function casts(): array
@@ -27,6 +28,7 @@ class ApprovalStage extends Model
             'position' => 'integer',
             'quorum' => 'integer',
             'allow_self_approval' => 'boolean',
+            'escalation_hours' => 'integer',
         ];
     }
 

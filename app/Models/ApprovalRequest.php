@@ -19,12 +19,22 @@ class ApprovalRequest extends Model
 
     protected $fillable = [
         'approval_workflow_id', 'approvable_type', 'approvable_id', 'entity_id',
-        'originator_id', 'status', 'current_stage_id', 'completed_at',
+        'originator_id', 'status', 'current_stage_id', 'current_stage_entered_at',
+        'escalated_at', 'completed_at',
     ];
 
     protected function casts(): array
     {
-        return ['completed_at' => 'datetime'];
+        return [
+            'completed_at' => 'datetime',
+            'current_stage_entered_at' => 'datetime',
+            'escalated_at' => 'datetime',
+        ];
+    }
+
+    public function isEscalated(): bool
+    {
+        return $this->escalated_at !== null;
     }
 
     public function approvable(): MorphTo

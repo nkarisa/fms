@@ -40,6 +40,7 @@ class SubmitForApproval
                 'originator_id' => $originator->id,
                 'status' => ApprovalRequest::STATUS_PENDING,
                 'current_stage_id' => $firstStage->id,
+                'current_stage_entered_at' => now(),
             ]);
 
             ApprovalAction::create([

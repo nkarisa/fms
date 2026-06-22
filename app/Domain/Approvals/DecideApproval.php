@@ -75,7 +75,11 @@ class DecideApproval
 
         $next = $stage->nextStage();
         if ($next) {
-            $request->update(['current_stage_id' => $next->id]);
+            $request->update([
+                'current_stage_id' => $next->id,
+                'current_stage_entered_at' => now(),
+                'escalated_at' => null, // fresh SLA clock for the new stage
+            ]);
 
             return $request;
         }

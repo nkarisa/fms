@@ -28,6 +28,11 @@ class StageActorResolver
             $ids = array_merge($ids, $this->idsForActor($actor, $request));
         }
 
+        // Once escalated, the stage's escalation role can also act (FR-APR-9).
+        if ($request->isEscalated() && $stage->escalate_to_role) {
+            $ids = array_merge($ids, User::role($stage->escalate_to_role)->pluck('id')->all());
+        }
+
         $ids = array_merge($ids, $this->activeDelegatesOf($ids));
 
         return array_values(array_unique($ids));

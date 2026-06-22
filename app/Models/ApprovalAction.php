@@ -20,6 +20,8 @@ class ApprovalAction extends Model
 
     public const DECISION_RETURN = 'return';
 
+    public const DECISION_ESCALATE = 'escalate';
+
     protected $fillable = [
         'approval_request_id', 'approval_stage_id', 'user_id', 'decision', 'comment',
     ];
