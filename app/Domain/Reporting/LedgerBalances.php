@@ -17,9 +17,10 @@ class LedgerBalances
 {
     /**
      * @param  int[]  $entityIds
+     * @param  int[]  $eliminateCounterpartyIds  drop intra-group lines whose counterparty is in this scope (consolidation)
      * @return Collection<int, object{account_id:int, code:string, name:string, type:string, normal_balance:string, debit:string, credit:string, balance:string}>
      */
-    public function perAccount(array $entityIds, ReportPeriod $period, bool $inBaseCurrency = false): Collection
+    public function perAccount(array $entityIds, ReportPeriod $period, bool $inBaseCurrency = false, array $eliminateCounterpartyIds = []): Collection
     {
         $debitExpr = $inBaseCurrency
             ? 'SUM(journal_lines.debit * journal_lines.rate_to_base)'
@@ -33,6 +34,16 @@ class LedgerBalances
             ->join('accounts', 'accounts.id', '=', 'journal_lines.account_id')
             ->whereIn('journals.entity_id', $entityIds)
             ->where('journals.status', Journal::STATUS_POSTED);
+
+        // Intra-group elimination: drop inter-company lines whose counterparty is
+        // inside the consolidation scope (their reciprocal cancels).
+        if ($eliminateCounterpartyIds !== []) {
+            $query->where(function ($q) use ($eliminateCounterpartyIds) {
+                $q->where('journal_lines.is_intercompany', false)
+                    ->orWhereNull('journal_lines.counterparty_entity_id')
+                    ->orWhereNotIn('journal_lines.counterparty_entity_id', $eliminateCounterpartyIds);
+            });
+        }
 
         $period->applyTo($query);
 

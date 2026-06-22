@@ -30,9 +30,10 @@ class ConsolidatedStatements
     {
         $revenue = '0.00';
         $expenses = '0.00';
+        $scope = $root->subtreeIds();
 
         foreach ($this->scopeCurrencies($root) as $entityId => $currency) {
-            $balances = $this->ledger->perAccount([$entityId], ReportPeriod::between($start, $end));
+            $balances = $this->ledger->perAccount([$entityId], ReportPeriod::between($start, $end), false, $scope);
             $revLocal = $this->sumType($balances, Account::TYPE_REVENUE);
             $expLocal = $this->sumType($balances, Account::TYPE_EXPENSE);
 
@@ -54,9 +55,10 @@ class ConsolidatedStatements
     public function financialPosition(Entity $root, string $asOf): array
     {
         $assets = $liabilities = $funds = $accumulatedSurplus = '0.00';
+        $scope = $root->subtreeIds();
 
         foreach ($this->scopeCurrencies($root) as $entityId => $currency) {
-            $balances = $this->ledger->perAccount([$entityId], ReportPeriod::asOf($asOf));
+            $balances = $this->ledger->perAccount([$entityId], ReportPeriod::asOf($asOf), false, $scope);
 
             // Position items at the closing rate.
             $assets = bcadd($assets, $this->rates->toUsd($this->sumType($balances, Account::TYPE_ASSET), $currency, ExchangeRate::TYPE_CLOSING, $asOf), 2);

@@ -59,6 +59,8 @@ class PostJournal
                     'credit' => $line->credit,
                     'rate_to_base' => $line->rateToBase,
                     'description' => $line->description,
+                    'is_intercompany' => $line->isIntercompany,
+                    'counterparty_entity_id' => $line->counterpartyEntityId,
                 ]);
             }
 

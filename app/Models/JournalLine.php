@@ -12,7 +12,7 @@ class JournalLine extends Model
 
     protected $fillable = [
         'journal_id', 'account_id', 'fund_id', 'cost_center_id', 'debit', 'credit',
-        'rate_to_base', 'description',
+        'rate_to_base', 'description', 'is_intercompany', 'counterparty_entity_id',
     ];
 
     protected function casts(): array
@@ -21,6 +21,7 @@ class JournalLine extends Model
             'debit' => 'decimal:2',
             'credit' => 'decimal:2',
             'rate_to_base' => 'decimal:8',
+            'is_intercompany' => 'boolean',
         ];
     }
 

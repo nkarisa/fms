@@ -16,5 +16,7 @@ class JournalLineInput
         public ?int $costCenterId = null,
         public string $rateToBase = '1',
         public ?string $description = null,
+        public bool $isIntercompany = false,
+        public ?int $counterpartyEntityId = null,
     ) {}
 }

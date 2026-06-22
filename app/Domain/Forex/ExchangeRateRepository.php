@@ -48,4 +48,18 @@ class ExchangeRateRepository
 
         return bcdiv($amount, $rate, 2);
     }
+
+    /**
+     * Convert between two currencies via the USD base (cross rate).
+     */
+    public function convert(string $amount, string $from, string $to, string $type, string $asOf): string
+    {
+        if ($from === $to) {
+            return bcadd($amount, '0', 2);
+        }
+
+        $usd = $this->toUsd($amount, $from, $type, $asOf);
+
+        return bcmul($usd, $this->rate($to, $type, $asOf), 2);
+    }
 }
