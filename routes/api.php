@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\Approvals\ApprovalDecisionController;
 use App\Http\Controllers\Api\V1\Approvals\ApprovalInboxController;
 use App\Http\Controllers\Api\V1\Assets\AssetController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Dashboard\DashboardController;
 use App\Http\Controllers\Api\V1\Documents\DocumentController;
 use App\Http\Controllers\Api\V1\Documents\StorageBackendController;
 use App\Http\Controllers\Api\V1\Payroll\PayslipDocumentController;
@@ -60,6 +61,10 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::post('/assets/{asset}/dispose', [AssetController::class, 'dispose'])->name('assets.dispose');
         Route::post('/entities/{entity}/assets/depreciation-run', [AssetController::class, 'depreciationRun'])->name('assets.depreciation-run');
         Route::get('/entities/{entity}/reports/fixed-asset-movement', [ReportController::class, 'fixedAssetMovement'])->name('reports.fixed-asset-movement');
+
+        // Executive dashboard — read-optimised snapshot + queued refresh.
+        Route::get('/entities/{entity}/dashboard', [DashboardController::class, 'show'])->name('dashboard.show');
+        Route::post('/entities/{entity}/dashboard/refresh', [DashboardController::class, 'refresh'])->name('dashboard.refresh');
 
         // Documents & pluggable storage backends.
         Route::post('/documents', [DocumentController::class, 'store'])->name('documents.store');
