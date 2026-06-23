@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -26,6 +27,12 @@ class AppServiceProvider extends ServiceProvider
     {
         // One entity-access context per request; populated from the actor's scope.
         $this->app->scoped(EntityContext::class);
+
+        // Use Symfony ExpressionLanguage with its default in-memory cache. Without
+        // this, the container injects the app's (database) PSR-6 cache, which
+        // serialises parsed expressions and reads them back as incomplete classes.
+        $this->app->bind(ExpressionLanguage::class,
+            fn () => new ExpressionLanguage);
 
         // Approval actor "scope" resolvers (pluggable). Default: the location
         // head(s) for the record's entity — role holders scoped to that entity.

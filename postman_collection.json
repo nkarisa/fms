@@ -1,0 +1,1836 @@
+{
+  "variable": [
+    {
+      "id": "baseUrl",
+      "key": "baseUrl",
+      "type": "string",
+      "name": "string",
+      "value": "http://localhost"
+    }
+  ],
+  "info": {
+    "name": "Laravel API Documentation",
+    "_postman_id": "2a0806da-7b2a-4bde-9d1d-21b17bcdb384",
+    "description": "Church Financial Management System — versioned JSON API (v1). IPSAS accounting, multi-entity consolidation, payroll, assets, approvals.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Endpoints",
+      "description": "",
+      "item": [
+        {
+          "name": "GET api/v1/health",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/health",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/health"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "120"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "119"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 200,
+              "body": "{\"data\":{\"status\":\"ok\",\"app\":\"Laravel\",\"api_version\":\"v1\",\"time\":\"2026-06-22T19:01:57+00:00\"}}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "POST api/v1/auth/login",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/auth/login",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/auth/login"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"gbailey@example.net\",\"password\":\"|]|{+-\",\"device_name\":\"v\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET api/v1/auth/me",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/auth/me",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/auth/me"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "POST api/v1/auth/logout",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/auth/logout",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/auth/logout"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET api/v1/jobs/{jobStatus_id}",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/jobs/:jobStatus_id",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/jobs/:jobStatus_id",
+              "variable": [
+                {
+                  "id": "jobStatus_id",
+                  "key": "jobStatus_id",
+                  "value": "architecto",
+                  "description": "The ID of the jobStatus."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "GET api/v1/approvals/inbox",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/approvals/inbox",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/approvals/inbox"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "GET api/v1/approvals/{approvalRequest_id}",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/approvals/:approvalRequest_id",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/approvals/:approvalRequest_id",
+              "variable": [
+                {
+                  "id": "approvalRequest_id",
+                  "key": "approvalRequest_id",
+                  "value": 16,
+                  "description": "The ID of the approvalRequest."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "POST api/v1/approvals/{approvalRequest_id}/approve",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/approvals/:approvalRequest_id/approve",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/approvals/:approvalRequest_id/approve",
+              "variable": [
+                {
+                  "id": "approvalRequest_id",
+                  "key": "approvalRequest_id",
+                  "value": 16,
+                  "description": "The ID of the approvalRequest."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST api/v1/approvals/{approvalRequest_id}/reject",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/approvals/:approvalRequest_id/reject",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/approvals/:approvalRequest_id/reject",
+              "variable": [
+                {
+                  "id": "approvalRequest_id",
+                  "key": "approvalRequest_id",
+                  "value": 16,
+                  "description": "The ID of the approvalRequest."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST api/v1/approvals/{approvalRequest_id}/return",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/approvals/:approvalRequest_id/return",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/approvals/:approvalRequest_id/return",
+              "variable": [
+                {
+                  "id": "approvalRequest_id",
+                  "key": "approvalRequest_id",
+                  "value": 16,
+                  "description": "The ID of the approvalRequest."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET api/v1/entities/{entity_id}/reports/trial-balance",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/reports/trial-balance",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/reports/trial-balance",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "GET api/v1/entities/{entity_id}/reports/financial-performance",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/reports/financial-performance",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/reports/financial-performance",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "GET api/v1/entities/{entity_id}/reports/financial-position",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/reports/financial-position",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/reports/financial-position",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"as_of\":\"2026-06-22T19:01:57\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "Queue a trial-balance CSV export to the document backend (NFR-5).",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/reports/trial-balance/export",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/reports/trial-balance/export",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"as_of\":\"2026-06-22T19:01:57\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET api/v1/entities/{entity_id}/reports/consolidated/financial-performance",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/reports/consolidated/financial-performance",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/reports/consolidated/financial-performance",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"start\":\"2026-06-22T19:01:57\",\"end\":\"2052-07-15\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "GET api/v1/entities/{entity_id}/reports/consolidated/financial-position",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/reports/consolidated/financial-position",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/reports/consolidated/financial-position",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"as_of\":\"2026-06-22T19:01:57\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "GET api/v1/assets",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/assets",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/assets"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "POST api/v1/assets",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/assets",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/assets"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"entity_id\":16,\"code\":\"n\",\"name\":\"g\",\"category\":\"z\",\"asset_account_id\":16,\"depreciation_expense_account_id\":16,\"accumulated_depreciation_account_id\":16,\"cost_center_id\":16,\"fund_id\":16,\"acquisition_date\":\"2026-06-22T19:01:57\",\"cost\":4326.41688,\"residual_value\":4326.41688,\"depreciation_method\":\"reducing_balance\",\"useful_life_months\":27,\"reducing_balance_rate\":4326.41688}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET api/v1/assets/{id}",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/assets/:id",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/assets/:id",
+              "variable": [
+                {
+                  "id": "id",
+                  "key": "id",
+                  "value": 16,
+                  "description": "The ID of the asset."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "POST api/v1/assets/{asset_id}/dispose",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/assets/:asset_id/dispose",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/assets/:asset_id/dispose",
+              "variable": [
+                {
+                  "id": "asset_id",
+                  "key": "asset_id",
+                  "value": 16,
+                  "description": "The ID of the asset."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"disposal_date\":\"2026-06-22T19:01:57\",\"proceeds\":4326.41688,\"proceeds_account_id\":16,\"gain_loss_account_id\":16}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Queue a depreciation run for every active asset in the entity, returning a\njob handle the client polls (long-running work — NFR-5).",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/assets/depreciation-run",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/assets/depreciation-run",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"period_date\":\"2026-06-22T19:01:57\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET api/v1/entities/{entity_id}/reports/fixed-asset-movement",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/reports/fixed-asset-movement",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/reports/fixed-asset-movement",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"start\":\"2026-06-22T19:01:57\",\"end\":\"2052-07-15\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "Serve the latest read-optimised snapshot for the entity.",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/dashboard",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/dashboard",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "Queue a snapshot refresh, returning a job handle (NFR-5).",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/dashboard/refresh",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/dashboard/refresh",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"as_of\":\"2026-06-22T19:01:57\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Attach an uploaded file to any record (polymorphic, via morph key).",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/documents",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/documents"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "multipart/form-data"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "documentable_type",
+                  "value": "architecto",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "documentable_id",
+                  "value": "16",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "file",
+                  "src": [],
+                  "type": "file"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET api/v1/documents/{document_id}/download",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/documents/:document_id/download",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/documents/:document_id/download",
+              "variable": [
+                {
+                  "id": "document_id",
+                  "key": "document_id",
+                  "value": 16,
+                  "description": "The ID of the document."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "GET api/v1/storage/backends",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/storage/backends",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/storage/backends"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "POST api/v1/storage/backends",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/storage/backends",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/storage/backends"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"b\",\"driver\":\"architecto\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Switch the active backend, queuing the (resumable) file migration. Returns\na job handle to poll (NFR-5 / FR-DOC-2a).",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/storage/backends/:storageBackendConfig_id/activate",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/storage/backends/:storageBackendConfig_id/activate",
+              "variable": [
+                {
+                  "id": "storageBackendConfig_id",
+                  "key": "storageBackendConfig_id",
+                  "value": 16,
+                  "description": "The ID of the storageBackendConfig."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generate and store the payslip document on the configured backend.",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/payslips/:payslip_id/document",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/payslips/:payslip_id/document",
+              "variable": [
+                {
+                  "id": "payslip_id",
+                  "key": "payslip_id",
+                  "value": 16,
+                  "description": "The ID of the payslip."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Queue a payroll run for the entity/period (long-running — NFR-5),\nreturning a job handle to poll.",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/entities/:entity_id/payroll-runs",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/entities/:entity_id/payroll-runs",
+              "variable": [
+                {
+                  "id": "entity_id",
+                  "key": "entity_id",
+                  "value": 16,
+                  "description": "The ID of the entity."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"period_date\":\"2026-06-22T19:01:57\",\"salaries_expense_account_id\":16,\"net_pay_payable_account_id\":16}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET api/v1/payroll-runs/{payrollRun_id}",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/payroll-runs/:payrollRun_id",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/payroll-runs/:payrollRun_id",
+              "variable": [
+                {
+                  "id": "payrollRun_id",
+                  "key": "payrollRun_id",
+                  "value": 16,
+                  "description": "The ID of the payrollRun."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "GET api/v1/payroll-runs/{payrollRun_id}/payslips",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/payroll-runs/:payrollRun_id/payslips",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/payroll-runs/:payrollRun_id/payslips",
+              "variable": [
+                {
+                  "id": "payrollRun_id",
+                  "key": "payrollRun_id",
+                  "value": 16,
+                  "description": "The ID of the payrollRun."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "Generate a configured statutory return from a payroll run's data (FR-PAY-8).",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/payroll-runs/:payrollRun_id/statutory-returns/:statutoryReturnDefinition_id",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/payroll-runs/:payrollRun_id/statutory-returns/:statutoryReturnDefinition_id",
+              "variable": [
+                {
+                  "id": "payrollRun_id",
+                  "key": "payrollRun_id",
+                  "value": 16,
+                  "description": "The ID of the payrollRun."
+                },
+                {
+                  "id": "statutoryReturnDefinition_id",
+                  "key": "statutoryReturnDefinition_id",
+                  "value": 16,
+                  "description": "The ID of the statutoryReturnDefinition."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "GET api/v1/transfers",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/transfers",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/transfers"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "POST api/v1/transfers",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/transfers",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/transfers"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"source_entity_id\":16,\"destination_entity_id\":16,\"amount\":4326.41688,\"date\":\"2026-06-22T19:01:57\",\"source_cash_account_id\":16,\"source_due_from_account_id\":16,\"description\":\"Et animi quos velit et fugiat.\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET api/v1/transfers/{interLocationTransfer_id}",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/transfers/:interLocationTransfer_id",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/transfers/:interLocationTransfer_id",
+              "variable": [
+                {
+                  "id": "interLocationTransfer_id",
+                  "key": "interLocationTransfer_id",
+                  "value": 16,
+                  "description": "The ID of the interLocationTransfer."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                }
+              ],
+              "code": 401,
+              "body": "{\"message\":\"Unauthenticated.\"}",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "name": "POST api/v1/transfers/{interLocationTransfer_id}/accept",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/transfers/:interLocationTransfer_id/accept",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/transfers/:interLocationTransfer_id/accept",
+              "variable": [
+                {
+                  "id": "interLocationTransfer_id",
+                  "key": "interLocationTransfer_id",
+                  "value": 16,
+                  "description": "The ID of the interLocationTransfer."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"destination_cash_account_id\":16,\"destination_due_to_account_id\":16}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST api/v1/transfers/{interLocationTransfer_id}/reject",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/transfers/:interLocationTransfer_id/reject",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/transfers/:interLocationTransfer_id/reject",
+              "variable": [
+                {
+                  "id": "interLocationTransfer_id",
+                  "key": "interLocationTransfer_id",
+                  "value": 16,
+                  "description": "The ID of the interLocationTransfer."
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\":\"b\"}"
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  }
+}
