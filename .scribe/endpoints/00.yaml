@@ -30,7 +30,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"status":"ok","app":"Laravel","api_version":"v1","time":"2026-06-22T19:01:57+00:00"}}'
+        content: '{"data":{"status":"ok","app":"Laravel","api_version":"v1","time":"2026-06-23T03:10:20+00:00"}}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -297,14 +297,14 @@ endpoints:
         name: approvalRequest_id
         description: 'The ID of the approvalRequest.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      approvalRequest_id: 16
+      approvalRequest_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -349,14 +349,14 @@ endpoints:
         name: approvalRequest_id
         description: 'The ID of the approvalRequest.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      approvalRequest_id: 16
+      approvalRequest_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -392,14 +392,14 @@ endpoints:
         name: approvalRequest_id
         description: 'The ID of the approvalRequest.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      approvalRequest_id: 16
+      approvalRequest_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -435,14 +435,14 @@ endpoints:
         name: approvalRequest_id
         description: 'The ID of the approvalRequest.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      approvalRequest_id: 16
+      approvalRequest_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -478,14 +478,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -530,14 +530,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -582,14 +582,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -598,14 +598,14 @@ endpoints:
         name: as_of
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      as_of: '2026-06-22T19:01:57'
+      as_of: '2026-06-23T03:10:21'
     fileParameters: []
     responses:
       -
@@ -633,7 +633,7 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'Queue a trial-balance CSV export to the document backend (NFR-5).'
+      title: 'Queue a trial-balance export (CSV or PDF) to the document backend (NFR-5).'
       description: ''
       authenticated: false
       deprecated: false
@@ -646,14 +646,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -662,14 +662,28 @@ endpoints:
         name: as_of
         description: 'Must be a valid date.'
         required: false
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
+      format:
+        custom: []
+        name: format
+        description: ''
+        required: false
+        example: csv
+        type: string
+        enumValues:
+          - csv
+          - pdf
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
     cleanBodyParameters:
-      as_of: '2026-06-22T19:01:57'
+      as_of: '2026-06-23T03:10:21'
+      format: csv
     fileParameters: []
     responses: []
     responseFields: []
@@ -701,14 +715,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -717,7 +731,7 @@ endpoints:
         name: start
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -728,15 +742,15 @@ endpoints:
         name: end
         description: 'Must be a valid date. Must be a date after or equal to <code>start</code>.'
         required: true
-        example: '2052-07-15'
+        example: '2052-07-16'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      start: '2026-06-22T19:01:57'
-      end: '2052-07-15'
+      start: '2026-06-23T03:10:21'
+      end: '2052-07-16'
     fileParameters: []
     responses:
       -
@@ -777,14 +791,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -793,14 +807,14 @@ endpoints:
         name: as_of
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      as_of: '2026-06-22T19:01:57'
+      as_of: '2026-06-23T03:10:21'
     fileParameters: []
     responses:
       -
@@ -984,7 +998,7 @@ endpoints:
         name: acquisition_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1057,7 +1071,7 @@ endpoints:
       accumulated_depreciation_account_id: 16
       cost_center_id: 16
       fund_id: 16
-      acquisition_date: '2026-06-22T19:01:57'
+      acquisition_date: '2026-06-23T03:10:21'
       cost: 4326.41688
       residual_value: 4326.41688
       depreciation_method: reducing_balance
@@ -1162,7 +1176,7 @@ endpoints:
         name: disposal_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1202,7 +1216,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      disposal_date: '2026-06-22T19:01:57'
+      disposal_date: '2026-06-23T03:10:21'
       proceeds: 4326.41688
       proceeds_account_id: 16
       gain_loss_account_id: 16
@@ -1239,14 +1253,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -1255,14 +1269,14 @@ endpoints:
         name: period_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      period_date: '2026-06-22T19:01:57'
+      period_date: '2026-06-23T03:10:21'
     fileParameters: []
     responses: []
     responseFields: []
@@ -1294,14 +1308,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -1310,7 +1324,7 @@ endpoints:
         name: start
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1321,15 +1335,15 @@ endpoints:
         name: end
         description: 'Must be a valid date. Must be a date after or equal to <code>start</code>.'
         required: true
-        example: '2052-07-15'
+        example: '2052-07-16'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      start: '2026-06-22T19:01:57'
-      end: '2052-07-15'
+      start: '2026-06-23T03:10:21'
+      end: '2052-07-16'
     fileParameters: []
     responses:
       -
@@ -1370,14 +1384,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -1422,14 +1436,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -1438,14 +1452,14 @@ endpoints:
         name: as_of
         description: 'Must be a valid date.'
         required: false
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      as_of: '2026-06-22T19:01:57'
+      as_of: '2026-06-23T03:10:21'
     fileParameters: []
     responses: []
     responseFields: []
@@ -1704,14 +1718,14 @@ endpoints:
         name: storageBackendConfig_id
         description: 'The ID of the storageBackendConfig.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      storageBackendConfig_id: 16
+      storageBackendConfig_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -1747,14 +1761,14 @@ endpoints:
         name: payslip_id
         description: 'The ID of the payslip.'
         required: true
-        example: 16
+        example: 2
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      payslip_id: 16
+      payslip_id: 2
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -1792,14 +1806,14 @@ endpoints:
         name: entity_id
         description: 'The ID of the entity.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      entity_id: 16
+      entity_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -1808,7 +1822,7 @@ endpoints:
         name: period_date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1837,7 +1851,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      period_date: '2026-06-22T19:01:57'
+      period_date: '2026-06-23T03:10:21'
       salaries_expense_account_id: 16
       net_pay_payable_account_id: 16
     fileParameters: []
@@ -1871,14 +1885,14 @@ endpoints:
         name: payrollRun_id
         description: 'The ID of the payrollRun.'
         required: true
-        example: 16
+        example: 4
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      payrollRun_id: 16
+      payrollRun_id: 4
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -1923,14 +1937,14 @@ endpoints:
         name: payrollRun_id
         description: 'The ID of the payrollRun.'
         required: true
-        example: 16
+        example: 4
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      payrollRun_id: 16
+      payrollRun_id: 4
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -1975,7 +1989,7 @@ endpoints:
         name: payrollRun_id
         description: 'The ID of the payrollRun.'
         required: true
-        example: 16
+        example: 4
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1986,15 +2000,15 @@ endpoints:
         name: statutoryReturnDefinition_id
         description: 'The ID of the statutoryReturnDefinition.'
         required: true
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      payrollRun_id: 16
-      statutoryReturnDefinition_id: 16
+      payrollRun_id: 4
+      statutoryReturnDefinition_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -2116,7 +2130,7 @@ endpoints:
         name: date
         description: 'Must be a valid date.'
         required: true
-        example: '2026-06-22T19:01:57'
+        example: '2026-06-23T03:10:21'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2159,7 +2173,7 @@ endpoints:
       source_entity_id: 16
       destination_entity_id: 16
       amount: 4326.41688
-      date: '2026-06-22T19:01:57'
+      date: '2026-06-23T03:10:21'
       source_cash_account_id: 16
       source_due_from_account_id: 16
       description: 'Et animi quos velit et fugiat.'
