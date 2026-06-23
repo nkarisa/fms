@@ -81,17 +81,21 @@ class ReportController extends Controller
         ]);
     }
 
-    /** Queue a trial-balance CSV export to the document backend (NFR-5). */
+    /** Queue a trial-balance export (CSV or PDF) to the document backend (NFR-5). */
     public function exportTrialBalance(Request $request, Entity $entity): JsonResponse
     {
-        $data = $request->validate(['as_of' => ['nullable', 'date']]);
+        $data = $request->validate([
+            'as_of' => ['nullable', 'date'],
+            'format' => ['nullable', 'in:csv,pdf'],
+        ]);
         $userId = $request->user()->id;
+        $format = $data['format'] ?? 'csv';
 
         $status = StartsTrackedJob::run(
             type: 'report.export.trial_balance',
             userId: $userId,
-            payload: ['entity_id' => $entity->id],
-            job: fn (string $id) => new ExportTrialBalanceJob($id, $entity->id, $data['as_of'] ?? null, $userId),
+            payload: ['entity_id' => $entity->id, 'format' => $format],
+            job: fn (string $id) => new ExportTrialBalanceJob($id, $entity->id, $data['as_of'] ?? null, $format, $userId),
         );
 
         return (new JobStatusResource($status))->response()->setStatusCode(202);

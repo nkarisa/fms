@@ -21,7 +21,7 @@ class ExportTrialBalanceJob implements ShouldQueue
 
     public int $tries = 1;
 
-    public function __construct(string $jobStatusId, public int $entityId, public ?string $asOf = null, public ?int $userId = null)
+    public function __construct(string $jobStatusId, public int $entityId, public ?string $asOf = null, public string $format = ExportTrialBalance::FORMAT_CSV, public ?int $userId = null)
     {
         $this->jobStatusId = $jobStatusId;
     }
@@ -31,7 +31,7 @@ class ExportTrialBalanceJob implements ShouldQueue
         $status = $this->trackedStatus();
         $status->markProcessing();
 
-        $document = $action->handle(Entity::findOrFail($this->entityId), $this->asOf, $this->userId);
+        $document = $action->handle(Entity::findOrFail($this->entityId), $this->asOf, $this->format, $this->userId);
 
         $status->markCompleted(['document_id' => $document->id, 'download' => "/api/v1/documents/{$document->id}/download"]);
     }
